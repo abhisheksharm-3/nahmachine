@@ -3,31 +3,24 @@ import { sarcasticReasons } from './sarcastic';
 import { creativeReasons } from './creative';
 import { relatedReasons } from './relatable';
 import { professionalReasons } from './professional';
-// import { professionalReasons } from './professional'; // Uncomment to enable
 
-export type ReasonCategory = 'lazy' | 'sarcastic' | 'creative' | 'relatable' | 'random';
-// To add professional category, update the type above to:
-// export type ReasonCategory = 'lazy' | 'sarcastic' | 'creative' | 'relatable' | 'professional' | 'random';
+/**
+ * Every reason the site can show. Some lines sit in two category files, so repeats are dropped here.
+ */
+export const reasons = Array.from(
+  new Set([
+    ...lazyReasons,
+    ...sarcasticReasons,
+    ...creativeReasons,
+    ...relatedReasons,
+    ...professionalReasons,
+  ])
+);
 
-export const reasonCategories = {
-  lazy: lazyReasons,
-  sarcastic: sarcasticReasons,
-  creative: creativeReasons,
-  relatable: relatedReasons,
-  // professional: professionalReasons, // Uncomment to enable
-} as const;
-
-// Combined array for random selection
-export const allReasons = [
-  ...lazyReasons,
-  ...sarcasticReasons,
-  ...creativeReasons,
-  ...relatedReasons,
-  ...professionalReasons
-];
-
-// Remove duplicates
-export const uniqueReasons = Array.from(new Set(allReasons));
-
-export { lazyReasons, sarcasticReasons, creativeReasons, relatedReasons };
-// export { professionalReasons }; // Uncomment to enable
+/**
+ * Picks a random reason that is never the same as the previous one.
+ */
+export function pickReason(previous: string | null): string {
+  const candidates = reasons.filter((reason) => reason !== previous);
+  return candidates[Math.floor(Math.random() * candidates.length)];
+}
