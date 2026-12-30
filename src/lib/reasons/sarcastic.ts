@@ -60,7 +60,7 @@ export const sarcasticReasons = [
   "My personal assistant (my brain) has declined on my behalf.",
   "I'd rather perform a self-root-canal.",
   "I'm too busy making poor life choices that are far more entertaining.",
-  "I'm on an energy-saving mode that might last a lifetime.",
+  "I'm in an energy-saving mode that might last a lifetime.",
   "My soul isn't in the mood.",
   "I've already hit my quota for human interaction for the year.",
   "That's a hard no, but thank you for thinking I'm the kind of person who would say yes.",
